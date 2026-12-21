@@ -127,8 +127,8 @@ schriftlich zugestimmt hat.
   <span class="kd-eyebrow">So funktioniert es</span>
   <h2 class="kd-h2">Vom Termin zur Bewertung, ohne dass jemand eine Liste anfasst.</h2>
   <p class="kd-intro">
-    Kanduit bekommt einen eigenen, eingeschränkten Doctolib-Zugang. Alles Weitere läuft auf
-    unserem Server in Deutschland – und Ihr Team arbeitet weiter wie bisher.
+    Kanduit bekommt einen eigenen Doctolib-Zugang, der nur die Terminliste liest. Alles Weitere
+    läuft auf unserem Server in Deutschland – und Ihr Team arbeitet weiter wie bisher.
   </p>
   <div class="kd-steps">
     <div class="kd-step">
@@ -141,8 +141,8 @@ schriftlich zugestimmt hat.
     <div class="kd-step">
       <div class="kd-step__n">02</div>
       <h3 class="kd-step__h">Terminliste abrufen</h3>
-      <p class="kd-step__p">Alle 30 Minuten während der Öffnungszeiten, nur im Arbeitsspeicher.
-        Namen, Geburtsdaten und Terminarten werden sofort verworfen.</p>
+      <p class="kd-step__p">Alle 30 Minuten an Ihren Öffnungstagen zwischen 7 und 22 Uhr, nur im
+        Arbeitsspeicher. Namen, Geburtsdaten und Terminarten werden sofort verworfen.</p>
       <span class="kd-step__who">Automatisch</span>
     </div>
     <div class="kd-step">

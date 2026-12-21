@@ -128,8 +128,8 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
   <span class="kd-eyebrow">How it works</span>
   <h2 class="kd-h2">From appointment to review, without anyone touching a list.</h2>
   <p class="kd-intro">
-    Kanduit gets its own restricted Doctolib account. Everything else runs on our server in
-    Germany. Your team keeps working as before.
+    Kanduit gets its own Doctolib account, used only to read the appointment list. Everything
+    else runs on our server in Germany. Your team keeps working as before.
   </p>
   <div class="kd-steps">
     <div class="kd-step">
@@ -142,8 +142,8 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
     <div class="kd-step">
       <div class="kd-step__n">02</div>
       <h3 class="kd-step__h">Fetch the appointment list</h3>
-      <p class="kd-step__p">Every 30 minutes during opening hours, in memory only. Names, dates
-        of birth and appointment types are discarded immediately.</p>
+      <p class="kd-step__p">Every 30 minutes on your opening days between 7 am and 10 pm, in memory
+        only. Names, dates of birth and appointment types are discarded immediately.</p>
       <span class="kd-step__who">Automatic</span>
     </div>
     <div class="kd-step">
