@@ -286,8 +286,8 @@ schriftlich zugestimmt hat.
   <div class="kd-docs">
     <div>
       <h3 class="kd-docs__h">Unterlagen für Ihren Datenschutzbeauftragten</h3>
-      <p class="kd-docs__p">Lassen Sie alles vorab prüfen, bevor wir überhaupt sprechen. Es sind die Texte,
-        die in der Hautarztpraxis im Einsatz sind; nur die Angaben zur Praxis sind ersetzt.</p>
+      <p class="kd-docs__p">Lassen Sie alles vorab prüfen, bevor wir überhaupt sprechen. Die Muster beruhen
+        auf den Unterlagen, die in der Hautarztpraxis im Einsatz sind.</p>
       <ul>
         <li>Muster-AV-Vertrag mit § 203 StGB</li>
         <li>Technische und organisatorische Maßnahmen (Anlage 1)</li>
