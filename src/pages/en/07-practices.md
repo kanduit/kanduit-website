@@ -288,10 +288,9 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
   <div class="kd-docs">
     <div>
       <h3 class="kd-docs__h">Documents for your data protection officer</h3>
-      <p class="kd-docs__p">Have everything checked in advance, before we even talk. These are the texts
-        in use at the dermatology practice; only the practice details have been replaced. The
-        documents are in German because they are used with German practices and their data
-        protection officers.</p>
+      <p class="kd-docs__p">Have everything checked in advance, before we even talk. The samples are based
+        on the documents in use at the dermatology practice. They are in German because they are
+        used with German practices and their data protection officers.</p>
       <ul>
         <li>Model AV contract covering § 203 StGB</li>
         <li>Technical and organisational measures (Annex 1)</li>
