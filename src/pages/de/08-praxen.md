@@ -127,15 +127,16 @@ schriftlich zugestimmt hat.
   <span class="kd-eyebrow">So funktioniert es</span>
   <h2 class="kd-h2">Vom Termin zur Bewertung, ohne dass jemand eine Liste anfasst.</h2>
   <p class="kd-intro">
-    Kanduit bekommt einen eigenen Doctolib-Zugang, der nur die Terminliste liest. Alles Weitere
-    läuft auf unserem Server in Deutschland – und Ihr Team arbeitet weiter wie bisher.
+    Kanduit bekommt einen eigenen Doctolib-Zugang und liest damit nur die Terminliste. Alles Weitere
+    läuft auf unserem Server in Deutschland. Hochladen müssen Sie nichts.
   </p>
   <div class="kd-steps">
     <div class="kd-step">
       <div class="kd-step__n">01</div>
-      <h3 class="kd-step__h">Einwilligung markieren</h3>
-      <p class="kd-step__p">Ein Feld in Doctolib: am Empfang angehakt oder bei der Online-Buchung
-        von den Patienten selbst gesetzt. Ohne Häkchen keine SMS.</p>
+      <h3 class="kd-step__h">Einwilligung und Status eintragen</h3>
+      <p class="kd-step__p">Ihr Empfang fragt nach der Einwilligung und trägt „Ja“ oder „Nein“ in
+        Doctolib ein. Bei der Online-Buchung können Patienten selbst antworten. Nach dem Besuch setzt
+        Ihr Team den Termin auf „Behandelt“. Nur mit „Ja“ und „Behandelt“ geht eine SMS raus.</p>
       <span class="kd-step__who">Ihre Praxis · Sekunden</span>
     </div>
     <div class="kd-step">
@@ -174,13 +175,14 @@ schriftlich zugestimmt hat.
       <span class="kd-eyebrow">Im Einsatz</span>
       <h2 class="kd-h2">Gebaut für eine Hautarztpraxis mit zwei Standorten.</h2>
       <p style="color:var(--neutral-700); max-width:54ch;">
-        Die Praxis suchte eine Lösung, die mit Doctolib zusammenarbeitet und Patientendaten so knapp wie möglich hält. Vom ersten
-        Angebot bis zum Live-Betrieb am ersten Standort vergingen weniger als vier Wochen.
+        Die Praxis suchte eine Lösung, die mit Doctolib zusammenarbeitet und Patientendaten so knapp wie möglich hält. Von der
+        Unterschrift des Angebots bis zum Start am ersten Standort vergingen knapp drei Wochen.
         Seit November 2026 laufen beide Standorte.
       </p>
       <ul class="kd-built">
         <li><span><b>Doctolib-Anbindung ohne Export-Datei.</b> Ein eigener Zugang mit
-          Zwei-Faktor-Anmeldung liest den Kalender, nichts landet auf einer Festplatte.</span></li>
+          Zwei-Faktor-Anmeldung liest den Kalender, ohne die Terminliste auf eine Festplatte zu
+          schreiben.</span></li>
         <li><span><b>Zwei Standorte, eine Regel.</b> Jeder Standort hat eigene Absender, Links
           und Google-Profile – die Sechs-Monats-Sperre und Abmeldungen gelten standortübergreifend.</span></li>
         <li><span><b>Ein spätes „Nein“ zählt.</b> Wird die Einwilligung in Doctolib vor dem
@@ -199,7 +201,8 @@ schriftlich zugestimmt hat.
       <p class="kd-report__sec">Abruf der Terminliste</p>
       <table>
         <tr><td>Termine gelesen</td><td>1.184</td></tr>
-        <tr><td>nicht eingeplant: keine Einwilligung</td><td>402</td></tr>
+        <tr><td>nicht eingeplant: keine Einwilligung</td><td>334</td></tr>
+        <tr><td>nicht eingeplant: Status nicht „Behandelt“</td><td>68</td></tr>
         <tr><td>nicht eingeplant: keine Mobilnummer</td><td>131</td></tr>
         <tr><td>nicht eingeplant: in den letzten 6 Monaten angefragt</td><td>96</td></tr>
         <tr><td>SMS eingeplant</td><td>555</td></tr>
@@ -237,18 +240,24 @@ schriftlich zugestimmt hat.
       <tbody>
         <tr>
           <th scope="row">Ausdrückliche Einwilligung<span class="kd-ref">Art. 9 Abs. 2 lit. a DSGVO</span></th>
-          <td class="kd-us">Ohne Häkchen in Doctolib wird keine Nummer übernommen. Wir liefern die
+          <td class="kd-us">Ohne „Ja“ in Doctolib wird keine Nummer übernommen. Wir liefern die
             <b>Einwilligungstexte</b> für Empfang und Online-Buchung. Minderjährige werden immer ausgeschlossen.</td>
         </tr>
         <tr>
           <th scope="row">Datenminimierung<span class="kd-ref">Art. 5 Abs. 1 lit. c DSGVO</span></th>
-          <td class="kd-us">Die Terminliste wird nur im Arbeitsspeicher gelesen. Behalten werden <b>nur Mobilnummer,
-            Terminende und Standort</b>. Namen, Geburtsdaten und Terminarten werden nie gespeichert.</td>
+          <td class="kd-us">Die Terminliste wird nur im Arbeitsspeicher gelesen. Daraus behalten wir <b>nur Mobilnummer,
+            Terminende und Standort</b>, nie Namen, Geburtsdaten oder Terminarten. Dazu speichern wir Angaben zum
+            Versand, etwa Zeit und Status, sowie Prüfwerte von Nummer und Termin. Diese Hashes mit geheimem Schlüssel
+            verhindern, dass jemand eine SMS doppelt, zu oft oder nach einer Abmeldung bekommt; die Nummer lässt sich
+            daraus nicht ablesen. Rückmeldungen von der Feedback-Seite leiten wir an Sie weiter und löschen sie danach,
+            spätestens nach 7 Tagen.</td>
         </tr>
         <tr>
           <th scope="row">Speicherbegrenzung<span class="kd-ref">Art. 5 Abs. 1 lit. e DSGVO</span></th>
           <td class="kd-us">Die Nummer ist <b>spätestens 72 Stunden nach dem Versand gelöscht</b>, unversendete
-            verfallen 72 Stunden nach dem Termin. Eine tägliche Prüfung schlägt Alarm, falls etwas länger liegt.</td>
+            verfallen 72 Stunden nach dem Termin. Der Prüfwert der Nummer bleibt 6 Monate gespeichert, nach einer
+            Abmeldung bis zum Vertragsende; der Prüfwert des Termins bis 4 Tage nach dem Termin. Eine tägliche Prüfung
+            schlägt Alarm, falls etwas länger liegt als vorgesehen.</td>
         </tr>
         <tr>
           <th scope="row">Auftragsverarbeitung<span class="kd-ref">Art. 28 DSGVO</span></th>
@@ -341,7 +350,7 @@ schriftlich zugestimmt hat.
     <div>
       <h3 class="kd-sec__h">Verträge und Texte aus einer Hand</h3>
       <p class="kd-sec__p">AV-Vertrag, Einwilligungstexte, Datenschutzhinweise und Maßnahmen-Dokumentation
-        kommen von uns und passen zur tatsächlichen Technik – weil wer sie schreibt, das System auch baut.</p>
+        kommen von uns. Wer sie schreibt, baut auch das System.</p>
     </div>
   </article>
 
@@ -420,8 +429,12 @@ keine Einrichtungsgebühr, Monatspreis pro Standort, Abrechnung ab Go-live, SMS 
     </details>
     <details>
       <summary>Was muss unser Empfang tun?</summary>
-      <p>Nur die Einwilligung in Doctolib markieren, wenn ein Patient zustimmt. Bei Online-Buchungen
-        können Patienten das selbst tun. Listen, Exporte oder Uploads gibt es nicht.</p>
+      <p>Drei Handgriffe in Doctolib: nach der Einwilligung fragen und die Antwort eintragen, den Termin
+        nach dem Besuch auf „Behandelt“ setzen (sonst geht keine SMS raus) und das Einwilligungsfeld am
+        selben Tag auf „Nein“ stellen, wenn jemand die Einwilligung widerruft oder sich abmeldet.
+        Abmeldungen auf der Feedback-Seite sperren die Nummer sofort, und Sie bekommen dazu eine E-Mail.
+        Bei Online-Buchungen können Patienten die Frage selbst beantworten. Im Alltag braucht es keine
+        Listen, Exporte oder Uploads.</p>
     </details>
     <details>
       <summary>Dürfen wir Patienten überhaupt per SMS anschreiben?</summary>

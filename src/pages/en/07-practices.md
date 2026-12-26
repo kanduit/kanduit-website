@@ -129,14 +129,16 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
   <h2 class="kd-h2">From appointment to review, without anyone touching a list.</h2>
   <p class="kd-intro">
     Kanduit gets its own Doctolib account, used only to read the appointment list. Everything
-    else runs on our server in Germany. Your team keeps working as before.
+    else runs on our server in Germany. You have nothing to upload.
   </p>
   <div class="kd-steps">
     <div class="kd-step">
       <div class="kd-step__n">01</div>
-      <h3 class="kd-step__h">Mark consent</h3>
-      <p class="kd-step__p">One field in Doctolib. The front desk ticks it, or patients set it
-        themselves when booking online. No tick, no SMS.</p>
+      <h3 class="kd-step__h">Record consent and status</h3>
+      <p class="kd-step__p">Your front desk asks for consent and enters “Ja” (yes) or “Nein” (no) in
+        Doctolib. When booking online, patients can answer the question themselves. After the visit,
+        your team sets the appointment to “Behandelt” (treated). An SMS goes out only with “Ja” and
+        “Behandelt”.</p>
       <span class="kd-step__who">Your practice · seconds</span>
     </div>
     <div class="kd-step">
@@ -177,12 +179,13 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
       <h2 class="kd-h2">Built for a dermatology practice with two locations.</h2>
       <p style="color:var(--neutral-700); max-width:54ch;">
         The practice wanted a solution that works with Doctolib and keeps patient data to a
-        minimum. Less than four weeks passed from the first offer to live operation at the
+        minimum. Just under three weeks passed from signing the offer to the start at the
         first location. Both locations have been running since November 2026.
       </p>
       <ul class="kd-built">
         <li><span><b>Doctolib connection without an export file.</b> A dedicated account with
-          two-factor sign-in reads the calendar. Nothing ends up on a hard drive.</span></li>
+          two-factor sign-in reads the calendar without writing the appointment list to a hard
+          drive.</span></li>
         <li><span><b>Two locations, one rule.</b> Each location has its own sender, links
           and Google profile. The six-month block and unsubscribes apply across both locations.</span></li>
         <li><span><b>A late “no” counts.</b> If consent is removed in Doctolib before sending,
@@ -201,7 +204,8 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
       <p class="kd-report__sec">Appointment list fetch</p>
       <table>
         <tr><td>Appointments read</td><td>1,184</td></tr>
-        <tr><td>not scheduled: no consent</td><td>402</td></tr>
+        <tr><td>not scheduled: no consent</td><td>334</td></tr>
+        <tr><td>not scheduled: status not “Behandelt”</td><td>68</td></tr>
         <tr><td>not scheduled: no mobile number</td><td>131</td></tr>
         <tr><td>not scheduled: asked in the last 6 months</td><td>96</td></tr>
         <tr><td>SMS scheduled</td><td>555</td></tr>
@@ -239,18 +243,24 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
       <tbody>
         <tr>
           <th scope="row">Explicit consent<span class="kd-ref">Art. 9(2)(a) GDPR</span></th>
-          <td class="kd-us">Without the tick in Doctolib, no number is taken over. We supply the
+          <td class="kd-us">Without a “Ja” (yes) in Doctolib, we do not keep the number. We supply the
             <b>consent texts</b> for the front desk and online booking. Minors are always excluded.</td>
         </tr>
         <tr>
           <th scope="row">Data minimisation<span class="kd-ref">Art. 5(1)(c) GDPR</span></th>
-          <td class="kd-us">The appointment list is read in memory only. We keep <b>only the mobile number,
-            the appointment end time and the location</b>. Names, dates of birth and appointment types are never stored.</td>
+          <td class="kd-us">The appointment list is read in memory only. From it we keep <b>only the mobile number,
+            the appointment end time and the location</b>, never names, dates of birth or appointment types. We also
+            store details of the sending, such as time and status, plus keyed hashes of the number and the
+            appointment. These hashes make sure that nobody gets an SMS twice, too often or after unsubscribing; the
+            number cannot be read from them. We forward responses from the feedback page to you and then delete them,
+            after 7 days at the latest.</td>
         </tr>
         <tr>
           <th scope="row">Storage limitation<span class="kd-ref">Art. 5(1)(e) GDPR</span></th>
           <td class="kd-us">The number is <b>deleted no later than 72 hours after sending</b>. Unsent numbers
-            lapse 72 hours after the appointment. A daily check raises an alarm if anything stays longer.</td>
+            lapse 72 hours after the appointment. The hash of the number stays for 6 months, or until the contract
+            ends if someone has unsubscribed; the hash of the appointment stays until 4 days after the appointment. A
+            daily check raises an alarm if anything stays longer than planned.</td>
         </tr>
         <tr>
           <th scope="row">Data processing on behalf<span class="kd-ref">Art. 28 GDPR</span></th>
@@ -344,7 +354,7 @@ The phone demo keeps the German patient-facing texts on purpose; the legal PDFs 
     <div>
       <h3 class="kd-sec__h">Contracts and texts from one source</h3>
       <p class="kd-sec__p">AV contract, consent texts, privacy notices and documentation of measures
-        come from us and match the actual technology, because whoever writes them also builds the system.</p>
+        come from us. Whoever writes them also builds the system.</p>
     </div>
   </article>
 
@@ -422,8 +432,11 @@ no setup fee, monthly price per location, billing from go-live, SMS at cost.*
     </details>
     <details>
       <summary>What does our front desk have to do?</summary>
-      <p>Only mark consent in Doctolib when a patient agrees. With online bookings, patients
-        can do this themselves. There are no lists, exports or uploads.</p>
+      <p>Three quick steps in Doctolib: ask for consent and enter the answer, set the appointment to
+        “Behandelt” (treated) after the visit (otherwise no SMS goes out), and set the consent field to
+        “Nein” (no) the same day when someone withdraws consent or unsubscribes. Unsubscribing on the
+        feedback page blocks the number at once, and we email you about it. With online bookings,
+        patients can answer the question themselves. Day to day, there are no lists, exports or uploads.</p>
     </details>
     <details>
       <summary>Are we even allowed to contact patients by SMS?</summary>
